@@ -9,7 +9,7 @@ void disable_raw_mode() {
 }
 
 void enable_raw_mode() {
-    tcgerattr(STDIN_FILENO, &orig_termios);
+    tcgetattr(STDIN_FILENO, &orig_termios);
     atexit(disable_raw_mode);
 
     struct termios raw = orig_termios;
