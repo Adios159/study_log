@@ -164,6 +164,22 @@ classify() {
         KEY="ThisIsDnA/${BASH_REMATCH[1]}"; MSG="이것이 자료구조&알고리즘이다 ${BASH_REMATCH[1]}"
     elif [[ "$p" =~ ^C/DSA/Practice/(ch[0-9]+)/ ]]; then
         KEY="practice/${BASH_REMATCH[1]}"; MSG="자료구조&알고리즘 연습문제: ${BASH_REMATCH[1]}"
+    elif [[ "$p" =~ ^C\+\+/OJ/atcoder/EDPC/([^/]+)\.cpp$ ]]; then
+        KEY="$d"; MSG="EDPC"; ITEM="${BASH_REMATCH[1]}"
+    elif [[ "$p" =~ ^(C\+\+/algorithm_strategy/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "알고리즘 전략" "알고리즘 전략: ${BASH_REMATCH[2]}")
+    elif [[ "$p" =~ ^(C/system_programmig/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "시스템 프로그래밍" "시스템 프로그래밍: ${BASH_REMATCH[2]}")
+    elif [[ "$p" =~ ^(Rust/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "Rust" "Rust: ${BASH_REMATCH[2]}")
+    elif [[ "$p" =~ ^Project/text_editor/ ]]; then
+        KEY="project/text_editor"
+        MSG=$(series "Project/text_editor" "텍스트 편집기" "텍스트 편집기: 업데이트")
+    elif [[ "$p" =~ ^Wargame/([^/]+)/([^/]+)\.md$ ]]; then
+        KEY="$d"; MSG="워게임 ${BASH_REMATCH[1]^}"; ITEM="${BASH_REMATCH[2]}"
     elif [[ "$p" =~ ^Math/ ]]; then
         KEY="math"; MSG="수학 공부"
     elif [[ "$p" == "README.md" ]]; then
